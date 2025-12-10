@@ -5,8 +5,7 @@ import com.example.appinterface.logueo.LoginRequest
 import com.example.appinterface.usuarios.Empleado.Empleado
 import com.example.appinterface.logueo.LoginResponse
 import com.example.appinterface.producto.Producto
-import com.example.appinterface.logueo.registro.RegistroResponse
-import com.example.appinterface.usuarios.Cliente.cliente
+import com.example.appinterface.usuarios.cliente
 import com.example.appinterface.modelos.RegistroRequest
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -63,6 +62,22 @@ interface ApiServicesKotlin {
     @GET("cupon")
     fun getCupones(): Call<List<Cupon>>
 
+    @POST("cupon")
+    fun agregarCupon(@Body cupon: Cupon): Call<Cupon>
+
+
+    @PUT("cupon/{id}")
+    fun actualizarCupon(
+        @Path("id") idCupon: Int,
+        @Body cupon: Cupon
+    ): Call<Void>
+
+
+    @DELETE("cupon/{id}")
+    fun eliminarCupon(
+        @Path("id") id: Int,
+    ): Call<Cupon>
+
     @GET("productos")
     fun listarProductos(): Call<List<Producto>>
 
@@ -111,6 +126,7 @@ interface ApiServicesKotlin {
 
     @POST("pedido")
     fun crearPedido(@Body pedido: Pedido): Call<Pedido>
+
 }
 
 
