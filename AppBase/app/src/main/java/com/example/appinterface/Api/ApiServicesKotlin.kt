@@ -2,7 +2,7 @@ package com.example.appinterface.Api
 
 import com.example.appinterface.Cupones.Cupon
 import com.example.appinterface.logueo.LoginRequest
-import com.example.appinterface.usuarios.Empleado
+import com.example.appinterface.usuarios.Empleado.Empleado
 import com.example.appinterface.logueo.LoginResponse
 import com.example.appinterface.producto.Producto
 import com.example.appinterface.usuarios.cliente
@@ -91,11 +91,11 @@ interface ApiServicesKotlin {
         @Part("idProveedor") proveedor: RequestBody,
         @Part("estado") estado: RequestBody,
         @Part imagen: MultipartBody.Part?
-    ): Call<Producto>
+    ): Call<Void>
 
 
     @Multipart
-    @POST("productos/actualizar/{id}")
+    @PUT("productos/actualizar/{id}")
     fun actualizarProducto(
         @Path("id") id: Int,
         @Part("nombre") nombre: RequestBody,
@@ -105,11 +105,15 @@ interface ApiServicesKotlin {
         @Part("idProveedor") proveedor: RequestBody,
         @Part("estado") estado: RequestBody,
         @Part imagen: MultipartBody.Part?
-    ): Call<Producto>
+    ): Call<Void>
 
 
-    @DELETE("/productos/eliminar/{id}")
-    fun eliminarProducto(@Path("id") id: Int): Call<Producto>
+
+
+    @DELETE("productos/eliminar/{id}")
+    fun eliminarProducto(@Path("id") id: Int): Call<Void>
+
+
 
     @GET("envio")
     fun getEnvio(): Call<List<Envio>>
